@@ -1,4 +1,4 @@
-# AOD-NOTIFICATION-LIGHT
+# AOD-NOTIFICATION-LED: AOD DOT
 
 **AOD Dot** brings back the old-school notification LED on Samsung phones: a small round dot that blinks when a selected app has a notification waiting.
 
