@@ -1,7 +1,13 @@
+# build output
+obj/
+*.apk
+*.idsig
+*.dex
+
+# signing keys
 *.jks
 *.keystore
-local.properties
-.gradle/
-build/
-*/build/
+
+# macOS and editor
 .DS_Store
+.vscode/
