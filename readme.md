@@ -38,7 +38,41 @@ In black screen mode, **double tap** to exit to the lock screen. Press **power**
 
 ## Build
 
-No Gradle or Android Studio needed. These steps are for Ubuntu 24.04.
+No Gradle or Android Studio needed.
+
+### macOS
+
+Install the tools (needs [Homebrew](https://brew.sh)):
+
+```bash
+brew install --cask temurin android-commandlinetools
+export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
+sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "build-tools;35.0.0" "platforms;android-34"
+```
+
+Create the signing key in the repo root (once). `build.sh` expects this file name and password:
+
+```bash
+keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias aoddot -keyalg RSA -validity 10000 -dname CN=aoddot
+```
+
+Build:
+
+```bash
+bash build.sh
+```
+
+This creates `AODDot.apk` in the repo root. Warnings about obsolete or deprecated options are harmless.
+
+If `d8` crashes, build with JDK 17:
+
+```bash
+brew install --cask temurin@17
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+PATH="$JAVA_HOME/bin:$PATH" bash build.sh
+```
+
+### Linux (Ubuntu 24.04)
 
 Install the tools:
 
